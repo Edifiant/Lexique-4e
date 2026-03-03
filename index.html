@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lexique Français 4ème - Collège</title>
+    <style>
+        :root {
+            /* Couleurs adaptées au programme de 4ème */
+            --amour: #e74c3c; /* Dire l'amour (Rouge passion) */
+            --socie: #8e44ad; /* Individu & Société/Tragédie (Violet royal) */
+            --reel:  #d35400; /* Le Réel/Réalisme (Ocre/Terre) */
+            --media: #2c3e50; /* Informer/Presse (Bleu encre) */
+            
+            --dark: #2c3e50;
+            --bg: #f4f6f7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg); margin: 0; padding: 10px;
+            display: flex; flex-direction: column; align-items: center;
+            user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+
+        /* MENU DE NAVIGATION */
+        #nav-menu {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            width: 100%; max-width: 800px; margin-bottom: 20px;
+        }
+        
+        .nav-btn {
+            flex: 1 1 40%; padding: 12px; border: none; border-radius: 10px;
+            color: white; font-weight: bold; cursor: pointer; text-transform: uppercase;
+            font-size: 0.9rem; transition: transform 0.1s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            min-width: 140px; text-align: center;
+        }
+        .nav-btn:active { transform: translateY(2px); box-shadow: none; }
+        
+        /* Couleurs des boutons */
+        .btn-amour { background-color: var(--amour); }
+        .btn-socie { background-color: var(--socie); }
+        .btn-reel  { background-color: var(--reel); }
+        .btn-media { background-color: var(--media); }
+        .active-theme { border: 3px solid #fff; box-shadow: 0 0 0 3px var(--dark); }
+
+        /* ZONE D'AFFICHAGE */
+        #display-panel {
+            width: 95%; max-width: 800px; min-height: 80px;
+            background: var(--dark); color: white; padding: 15px;
+            border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            text-align: center; font-size: 1.1rem; margin-bottom: 20px;
+            border-bottom: 6px solid #95a5a6; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            line-height: 1.4;
+        }
+
+        /* CONTENEUR DES MOTS */
+        #words-area {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+            max-width: 1000px; margin-bottom: 40px;
+        }
+
+        .word {
+            padding: 8px 12px; border-radius: 15px; font-size: 0.85rem;
+            font-weight: 600; background: white; 
+            border: 1px solid #ddd; cursor: pointer;
+            color: var(--dark);
+            transition: all 0.2s;
+        }
+        
+        /* Couleurs dynamiques selon le thème */
+        .theme-amour .word { border-left: 4px solid var(--amour); }
+        .theme-socie .word { border-left: 4px solid var(--socie); }
+        .theme-reel  .word { border-left: 4px solid var(--reel); }
+        .theme-media .word { border-left: 4px solid var(--media); }
+
+        .word:active { transform: scale(0.95); background: #eee; }
+
+        /* ZONE QUIZ */
+        #quiz-section {
+            background: white; width: 95%; max-width: 500px; padding: 20px;
+            border-radius: 20px; border: 3px solid var(--dark); text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin-bottom: 50px;
+        }
+
+        .stats { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 15px; font-size: 1.1rem;}
+        #quiz-definition { font-style: italic; margin: 15px 0; min-height: 45px; color: #555; }
+        
+        #quiz-input {
+            padding: 12px; font-size: 16px; border: 2px solid #bdc3c7; border-radius: 8px; width: 80%;
+            outline: none; -webkit-appearance: none; text-align: center;
+        }
+        #quiz-input.correct { background-color: #d4edda; border-color: #27ae60; color: #155724; }
+
+        .btn-action {
+            margin-top: 15px; padding: 12px 25px; background: var(--dark); color: white;
+            border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;
+        }
+
+        h1 { margin: 10px 0 20px 0; font-size: 1.4rem; color: var(--dark); text-align: center; }
+        .subtitle { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 15px; text-align: center; }
+
+    </style>
+</head>
+<body>
+
+    <h1>🎓 Vocabulaire Français 4ème</h1>
+    <div class="subtitle">Sélectionne un objet d'étude du programme</div>
+
+    <div id="nav-menu">
+        <button class="nav-btn btn-amour" onclick="loadTheme('amour')">❤️ Dire l'amour<br>(Poésie Lyrique)</button>
+        <button class="nav-btn btn-socie" onclick="loadTheme('socie')">🎭 Individu & Société<br>(Tragédie & Valeurs)</button>
+        <button class="nav-btn btn-reel"  onclick="loadTheme('reel')">🏘️ Fiction & Réel<br>(Réalisme / Nouvelle)</button>
+        <button class="nav-btn btn-media" onclick="loadTheme('media')">📰 S'informer<br>(Presse & Médias)</button>
+    </div>
+
+    <div id="display-panel">Sélectionnez un thème pour commencer</div>
+
+    <div id="words-area" class="theme-amour"></div>
+
+    <section id="quiz-section">
+        <div class="stats">
+            <span id="timer-ui">⏱️ 60s</span>
+            <span id="score-ui">⭐ 0</span>
+        </div>
+        <div id="quiz-definition">Apprenez les mots puis lancez le défi !</div>
+        <input type="text" id="quiz-input" placeholder="Réponse..." disabled autocomplete="off" spellcheck="false">
+        <br>
+        <button class="btn-action" id="start-btn" onclick="startGame()">DÉMARRER LE DÉFI</button>
+    </section>
+
+<script>
+    // --- DONNÉES (Programme 4ème) ---
+    const DB = {
+        'amour': [ // THEME 1 : DIRE L'AMOUR (Lyrisme, Poésie)
+            ["Lyrisme", "Expression musicale des sentiments personnels (Je)."],
+            ["Élégie", "Poème exprimant la plainte, la tristesse, le deuil."],
+            ["Romantisme", "Mouvement du XIXe siècle privilégiant le sentiment sur la raison."],
+            ["Passion", "Amour très intense et souvent souffrant."],
+            ["Coup de foudre", "Amour soudain et immédiat."],
+            ["Mélancolie", "Tristesse vague et douce."],
+            ["Spleen", "Mal de vivre profond, ennui et angoisse (Baudelaire)."],
+            ["Muse", "Figure féminine qui inspire le poète."],
+            ["Idéalisation", "Fait de rendre l'être aimé parfait."],
+            ["Métaphore", "Comparaison sans outil de comparaison (image)."],
+            ["Comparaison", "Rapprochement de deux éléments avec un outil (comme)."],
+            ["Anaphore", "Répétition d'un mot en début de vers."],
+            ["Hyperbole", "Figure de l'exagération."],
+            ["Antithèse", "Opposition de deux mots ou idées."],
+            ["Sonnet", "Poème fixe de 14 vers (2 quatrains, 2 tercets)."],
+            ["Vers", "Une ligne en poésie."],
+            ["Strophe", "Paragraphe en poésie."],
+            ["Alexandrin", "Vers de 12 syllabes."],
+            ["Décasyllabe", "Vers de 10 syllabes."],
+            ["Rime", "Répétition d'un son à la fin des vers."],
+            ["Champ lexical", "Ensemble des mots liés à un même thème."],
+            ["Galanterie", "Politesse raffinée envers les femmes."],
+            ["Précieux", "Raffiné à l'extrême (Mouvement de la Préciosité)."],
+            ["Courtois", "Amour noble du Moyen Âge (soumission à la Dame)."],
+            ["Désespoir", "Perte totale d'espérance."],
+            ["Exaltation", "État d'enthousiasme intense."],
+            ["Nostalgie", "Regret mélancolique du passé."],
+            ["Sentiment", "État affectif complexe et durable."],
+            ["Cyrano", "Héros romantique célèbre pour son nez et son amour."],
+            ["Roxane", "L'aimée de Cyrano (archétype de la précieuse)."],
+            ["Correspondance", "Échange de lettres d'amour."],
+            ["Épistolaire", "Qui concerne les lettres (roman épistolaire)."],
+            ["Subjectivité", "Expression d'un point de vue personnel."],
+            ["Effusion", "Manifestation vive et sincère de sentiments."],
+            ["Pathétique", "Qui suscite la pitié et l'émotion douloureuse."],
+            ["Harmonie", "Musicalité douce du poème."],
+            ["Allitération", "Répétition d'une consonne."],
+            ["Assonance", "Répétition d'une voyelle."]
+        ],
+        'socie': [ // THEME 2 : INDIVIDU & SOCIETE (Tragédie, Corneille/Racine)
+            ["Tragédie", "Pièce de théâtre au dénouement funeste, mettant en scène des nobles."],
+            ["Fatalité", "Destin inévitable, souvent malheureux."],
+            ["Dilemme", "Choix difficile entre deux obligations (ex: Amour vs Honneur)."],
+            ["Honneur", "Valeur morale liée à la réputation et au devoir."],
+            ["Gloire", "Renommée éclatante acquise par des exploits."],
+            ["Catharsis", "Purgation des passions du spectateur par la terreur et la pitié."],
+            ["Vraisemblance", "Ce qui semble vrai, crédible (Règle classique)."],
+            ["Bienséance", "Respect des convenances (pas de violence sur scène)."],
+            ["Règle des trois unités", "Un lieu, un jour, une seule action."],
+            ["Acte", "Grande division de la pièce."],
+            ["Scène", "Division d'un acte (entrée/sortie de personnage)."],
+            ["Tirade", "Longue réplique ininterrompue."],
+            ["Monologue", "Discours d'un personnage seul sur scène."],
+            ["Stichomythie", "Échange rapide de répliques courtes (duel verbal)."],
+            ["Aparté", "Parole dite pour le public, non entendue par les autres."],
+            ["Confident", "Personnage qui écoute les secrets du héros."],
+            ["Héros tragique", "Personnage noble écrasé par le destin."],
+            ["Hybris", "Démesure, orgueil face aux dieux."],
+            ["Conflit", "Opposition violente entre deux volontés."],
+            ["Caste", "Groupe social fermé."],
+            ["Hiérarchie", "Classement des individus selon leur rang."],
+            ["Noblesse", "Classe sociale privilégiée (sang bleu)."],
+            ["Mésalliance", "Mariage avec une personne de rang inférieur."],
+            ["Tyran", "Roi injuste et cruel."],
+            ["Révolte", "Refus de se soumettre (Antigone)."],
+            ["Loi", "Règle imposée par l'État ou la religion."],
+            ["Devoir", "Obligation morale."],
+            ["Sacrifice", "Abandon de ce qu'on a de cher pour une cause."],
+            ["Classicisme", "Mouvement du XVIIe (ordre, raison, règles)."],
+            ["Corneille", "Auteur du Cid (Le dilemme cornélien)."],
+            ["Racine", "Auteur tragique (la passion destructrice)."],
+            ["Anouilh", "Auteur moderne d'Antigone."],
+            ["Intrigue", "Enchaînement des événements."],
+            ["Nœud", "Moment où les problèmes sont posés."],
+            ["Dénouement", "Résolution finale (souvent la mort en tragédie)."],
+            ["Coup de théâtre", "Événement imprévu qui change tout."],
+            ["Double énonciation", "Parler aux personnages et au public en même temps."]
+        ],
+        'reel': [ // THEME 3 : FICTION & REEL (Réalisme, Maupassant, Zola)
+            ["Réalisme", "Mouvement voulant représenter le monde tel qu'il est."],
+            ["Naturalisme", "Réalisme poussé à l'extrême (Zola), aspect scientifique."],
+            ["Nouvelle", "Récit court, peu de personnages, fin surprenante."],
+            ["Chute", "Fin inattendue et brutale d'une nouvelle."],
+            ["Description", "Pause dans le récit pour peindre le décor/personnage."],
+            ["Portrait", "Description physique et morale."],
+            ["Cadre spatio-temporel", "Lieu et époque de l'action."],
+            ["Atmosphère", "Ambiance générale (lugubre, joyeuse, oppressante)."],
+            ["Milieu social", "Environnement humain (Ouvriers, Bourgeois...)."],
+            ["Bourgeoisie", "Classe sociale aisée et dominante au XIXe."],
+            ["Prolétariat", "Classe ouvrière, très pauvre."],
+            ["Misère", "Extrême pauvreté."],
+            ["Ascension sociale", "Fait de monter dans la hiérarchie sociale."],
+            ["Déclassement", "Fait de tomber dans la pauvreté."],
+            ["Argent", "Thème central du réalisme (moteur des actions)."],
+            ["Illusion", "Croyance fausse."],
+            ["Désillusion", "Perte des illusions, retour brutal au réel."],
+            ["Point de vue", "Qui voit la scène (Focalisation)."],
+            ["Omniscient", "Narrateur qui sait tout (pensées, passé...)."],
+            ["Interne", "On voit à travers les yeux d'un personnage."],
+            ["Externe", "On voit comme une caméra, sans accès aux pensées."],
+            ["Incipit", "Début du récit."],
+            ["Excipit", "Fin du récit."],
+            ["Satire", "Critique moqueuse de la société."],
+            ["Ironie", "Dire le contraire de ce qu'on pense."],
+            ["Typique", "Qui représente bien sa catégorie (un personnage type)."],
+            ["Mœurs", "Habitudes de vie d'une époque."],
+            ["Urbanisation", "Développement des villes (Paris au XIXe)."],
+            ["Fantastique", "Irruption du surnaturel dans le réel (Maupassant)."],
+            ["Peur", "Émotion dominante du fantastique."],
+            ["Doute", "Hésitation entre explication rationnelle et surnaturelle."],
+            ["Folie", "Perte de la raison."],
+            ["Hallucination", "Perception de quelque chose qui n'existe pas."],
+            ["Maupassant", "Auteur maître de la nouvelle réaliste et fantastique."],
+            ["Zola", "Auteur des Rougon-Macquart (Mineurs, grands magasins)."],
+            ["Balzac", "Auteur de la Comédie Humaine."],
+            ["Société", "Ensemble organisé des individus."]
+        ],
+        'media': [ // THEME 4 : INFORMER, S'INFORMER (Presse)
+            ["Média", "Moyen de diffusion de l'information (TV, Radio, Web...)."],
+            ["Presse", "Ensemble des journaux écrits."],
+            ["Journaliste", "Personne dont le métier est d'informer."],
+            ["Une", "Première page d'un journal."],
+            ["Éditorial", "Article donnant l'opinion de la direction du journal."],
+            ["Fait divers", "Info sans portée politique (accident, crime, insolite)."],
+            ["Scoop", "Information exclusive et sensationnelle."],
+            ["Brève", "Information très courte."],
+            ["Dépêche", "Information brute envoyée par une agence (AFP)."],
+            ["Source", "Origine de l'information."],
+            ["Vérification", "Action de contrôler si une info est vraie."],
+            ["Fake news", "Fausse information diffusée volontairement (Infox)."],
+            ["Rumeur", "Information non vérifiée qui circule."],
+            ["Désinformation", "Manipulation de l'information pour tromper."],
+            ["Propagande", "Communication pour influencer l'opinion (politique)."],
+            ["Censure", "Interdiction ou contrôle de l'information."],
+            ["Liberté de la presse", "Droit de publier sans contrôle préalable."],
+            ["Déontologie", "Règles morales du métier (ne pas mentir, vérifier)."],
+            ["Objectivité", "Fait de raconter les faits sans donner son avis."],
+            ["Subjectivité", "Fait de donner son avis personnel."],
+            ["Angle", "Façon d'aborder un sujet."],
+            ["Titre", "Accroche en gros caractères."],
+            ["Chapeau", "Petit texte d'intro sous le titre (Chapo)."],
+            ["Légende", "Texte sous une image."],
+            ["Interview", "Entretien avec questions/réponses."],
+            ["Reportage", "Enquête sur le terrain."],
+            ["Chronique", "Article régulier d'un auteur."],
+            ["Dessin de presse", "Caricature commentant l'actualité."],
+            ["Viralité", "Diffusion très rapide sur les réseaux sociaux."],
+            ["Numérique", "Qui concerne l'informatique et internet."],
+            ["Réseau social", "Plateforme d'échange (Facebook, Twitter, TikTok)."],
+            ["Algorithme", "Programme qui trie les infos sur les réseaux."],
+            ["Opinion", "Avis personnel."],
+            ["Débat", "Discussion entre avis opposés."],
+            ["Publicité", "Message payant pour vendre."],
+            ["Audience", "Le public qui lit ou écoute."],
+            ["Sensationnalisme", "Recherche du choc pour faire de l'audience."]
+        ]
+    };
+
+    // --- LOGIQUE JEU ---
+    let currentThemeData = [];
+    let currentScore = 0;
+    let currentTarget = "";
+    let timerInterval = null;
+    let timeLeft = 60;
+    let gameActive = false;
+
+    // Elements
+    const wordsArea = document.getElementById('words-area');
+    const displayPanel = document.getElementById('display-panel');
+    const quizInput = document.getElementById('quiz-input');
+    const scoreUi = document.getElementById('score-ui');
+    const timerUi = document.getElementById('timer-ui');
+    const quizDef = document.getElementById('quiz-definition');
+    const startBtn = document.getElementById('start-btn');
+    const menuBtns = document.querySelectorAll('.nav-btn');
+
+    // Charger un thème
+    function loadTheme(themeKey) {
+        // Reset visuel menu
+        menuBtns.forEach(b => b.classList.remove('active-theme'));
+        document.querySelector(`.btn-${themeKey}`).classList.add('active-theme');
+        
+        // Update data
+        currentThemeData = DB[themeKey];
+        wordsArea.innerHTML = "";
+        wordsArea.className = `theme-${themeKey}`;
+        
+        // Couleur bordure panel
+        const colorMap = {'amour': '#e74c3c', 'socie': '#8e44ad', 'reel': '#d35400', 'media': '#2c3e50'};
+        displayPanel.style.borderBottomColor = colorMap[themeKey];
+
+        // Générer les mots
+        currentThemeData.forEach(item => {
+            const [word, def] = item;
+            const div = document.createElement('div');
+            div.className = 'word';
+            div.innerText = word;
+            
+            // Interaction (Click / Touch)
+            const showDef = (e) => {
+                if(e.type === 'touchstart') e.preventDefault();
+                displayPanel.innerHTML = `<strong>${word}</strong>&nbsp;: ${def}`;
+            };
+            
+            div.addEventListener('click', showDef);
+            div.addEventListener('touchstart', showDef, {passive:false});
+            wordsArea.appendChild(div);
+        });
+
+        // Reset Quiz zone
+        resetQuizUI();
+        displayPanel.innerHTML = "Thème chargé ! Touchez un mot pour voir sa définition.";
+    }
+
+    function resetQuizUI() {
+        clearInterval(timerInterval);
+        gameActive = false;
+        currentScore = 0;
+        timeLeft = 60;
+        scoreUi.innerText = "⭐ 0";
+        timerUi.innerText = "⏱️ 60s";
+        timerUi.style.color = "var(--dark)";
+        quizInput.value = "";
+        quizInput.disabled = true;
+        quizInput.className = "";
+        startBtn.style.display = "inline-block";
+        startBtn.innerText = "DÉMARRER LE DÉFI";
+        quizDef.innerText = "Apprenez les mots ci-dessus puis lancez le défi !";
+    }
+
+    function startGame() {
+        if(!currentThemeData || currentThemeData.length === 0) {
+            alert("Veuillez choisir un thème d'abord !");
+            return;
+        }
+        
+        gameActive = true;
+        currentScore = 0;
+        timeLeft = 60;
+        startBtn.style.display = "none";
+        quizInput.disabled = false;
+        quizInput.focus();
+        
+        nextQuestion();
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timerUi.innerText = "⏱️ " + timeLeft + "s";
+            if(timeLeft <= 10) timerUi.style.color = "#c0392b";
+            if(timeLeft <= 0) endGame();
+        }, 1000);
+    }
+
+    function nextQuestion() {
+        if(!gameActive) return;
+        const rand = Math.floor(Math.random() * currentThemeData.length);
+        const [w, d] = currentThemeData[rand];
+        currentTarget = w.toLowerCase();
+        quizDef.innerHTML = d;
+        quizInput.value = "";
+        quizInput.className = "";
+    }
+
+    quizInput.addEventListener('input', () => {
+        if(!gameActive) return;
+        const val = quizInput.value.toLowerCase().trim();
+        if(val === currentTarget) {
+            currentScore++;
+            scoreUi.innerText = "⭐ " + currentScore;
+            quizInput.className = "correct";
+            setTimeout(nextQuestion, 400);
+        }
+    });
+
+    function endGame() {
+        clearInterval(timerInterval);
+        gameActive = false;
+        quizInput.disabled = true;
+        quizDef.innerHTML = `🏁 <strong>Terminé !</strong> Score : ${currentScore} points.`;
+        startBtn.innerText = "REJOUER";
+        startBtn.style.display = "inline-block";
+    }
+
+    // Chargement initial
+    loadTheme('amour'); 
+
+</script>
+</body>
+</html>
